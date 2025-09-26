@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crawler App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        .log {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌐 Web Crawler</h1>
+
+        <label>URL du site :</label>
+        <input type="text" id="urlInput" placeholder="https://example.com">
+
+        <label>Dossier de destination :</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="pathInput" readonly placeholder="Choisir un dossier...">
+            <button onclick="chooseFolder()">📂</button>
+        </div>
+
+        <button onclick="startCrawl()">🚀 Lancer le crawler</button>
+        <button onclick="pauseCrawl()">⏸️ Pause</button>
+        <button onclick="resumeCrawl()">▶️ Reprendre</button>
+        <button onclick="stopCrawl()">🛑 Stop</button>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <script>
+        function chooseFolder() {
+            window.api.chooseFolder().then(folder => {
+                if (folder) document.getElementById("pathInput").value = folder;
+            });
+        }
+
+        function startCrawl() {
+            const url = document.getElementById("urlInput").value;
+            const folder = document.getElementById("pathInput").value;
+            window.api.startCrawl(url, folder);
+        }
+
+        function pauseCrawl() {
+            window.api.pauseCrawl();
+        }
+
+        function resumeCrawl() {
+            window.api.resumeCrawl();
+        }
+
+        function stopCrawl() {
+            window.api.stopCrawl();
+        }
+
+        function addLog(msg) {
+            const logBox = document.getElementById("log");
+            logBox.innerHTML += `<p>${msg}</p>`;
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        window.api.onLog((msg) => addLog(msg));
+    </script>
+</body>
+
+</html>
